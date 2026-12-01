@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amarre</title>
+<!-- Página puente: da al iPhone el icono y el nombre de la app y abre la app de Apps Script dentro. -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icono-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Amarre">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#d8c9a6">
+<meta name="robots" content="noindex">
+<style>
+html,body{margin:0;height:100%;background:#d8c9a6}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#d8c9a6}
+</style>
+</head>
+<body>
+<iframe id="app" title="Samuraï · El rastro del Amarre" allow="clipboard-write"></iframe>
+<script>
+const EXEC = 'https://script.google.com/macros/s/AKfycbwDnwapqUTQgbeBqxdComphszjosYPR6R2fxLiKbdPN_gFvAq9c2Sq3IFBASquQT7szhg/exec';
+const k = new URLSearchParams(location.search).get('k') || '';
+document.getElementById('app').src = EXEC + (k ? '?k=' + encodeURIComponent(k) : '');
+</script>
+</body>
+</html>
