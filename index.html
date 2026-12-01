@@ -53,8 +53,7 @@ const quitar = () => {
   setTimeout(() => { splash.classList.add('fuera'); setTimeout(() => splash.remove(), 700); }, Math.max(0, 2400 - (Date.now() - inicio)));
 };
 addEventListener('message', e => { if (e.data === 'amarre:listo') quitar(); });
-frame.addEventListener('load', () => setTimeout(quitar, 8000)); // por si la app no avisa
-setTimeout(quitar, 25000);
+setTimeout(quitar, 30000); // por si la app no llega a avisar
 frame.src = EXEC + (k ? '?k=' + encodeURIComponent(k) : '');
 </script>
 </body>
